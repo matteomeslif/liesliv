@@ -1,0 +1,709 @@
+/* ==========================================================================
+   Liesliv — interface (maquette Figma « Interface Liesliv », écrans 390 × 844)
+   Sommaire :
+     1. Variables (couleurs, typos, espacements)
+     2. Base
+     3. Fond décoratif
+     4. Écran d'attente (splash)
+     5. Composants partagés : en-tête logo, bandes de texte, focus
+     6. Home (scan)
+     7. À propos
+     8. Mes cartes
+     9. Fiche + overlay
+    10. Barre du bas + menu burger
+    11. Responsive (tablette / desktop)
+    12. Accessibilité : mouvement réduit
+   ========================================================================== */
+
+/* 1. Variables ============================================================ */
+:root {
+  /* Couleurs */
+  --c-aqua: #bcfff9;                      /* fond des écrans */
+  --c-green: #c4ffaf;                     /* barre du bas */
+  --c-ink: #50506e;                       /* texte principal */
+  --c-ink-30: rgba(80, 80, 110, 0.3);     /* méta, dates, consignes */
+  --c-lilac: #8b8bc4;                     /* logotype « Liesliv » */
+  --c-lilac-81: rgba(139, 139, 196, 0.81);/* sources */
+  --c-veil: rgba(255, 255, 255, 0.5);     /* voile blanc sur le fond */
+  --c-sheet: rgba(247, 247, 247, 0.75);   /* overlay de fiche */
+  --c-black: #000;
+  --c-white: #fff;
+
+  /* Typographies */
+  --ff-display: "Homoneta", Georgia, serif;
+  --ff-text: "Satoshi", system-ui, sans-serif;
+  --fs-logo: 64px;
+  --fs-title: 36px;
+  --fs-title-big: 40px;
+  --fs-link: 20px;
+  --fs-label: 24px;
+  --fs-body: 16px;
+  --fs-meta: 11px;
+  --lh-link: 24px;          /* interligne visuel des titres de ressources (32px – 8px) */
+
+  /* Espacements & dimensions issus de la maquette */
+  --screen-w: 390px;        /* largeur de référence */
+  --tabbar-h: 70px;
+  --head-top: 68px;         /* haut de l'en-tête de fiche */
+  --gutter-img: 22px;       /* marge image de fiche */
+  --gutter-title: 27px;     /* marge titre de fiche */
+  --gutter-list: 38px;      /* marge liste de ressources */
+  --radius-img: 10px;
+  --radius-card: 12px;
+  --radius-scan: 30px;
+
+  /* Animations */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 0.2s;
+  --t-med: 0.45s;
+}
+
+/* 2. Base ================================================================= */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--c-aqua);
+  color: var(--c-ink);
+  font-family: var(--ff-text);
+  font-weight: 700;
+  font-size: var(--fs-body);
+  line-height: normal;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Focus clavier commun à tous les éléments interactifs */
+:focus { outline: none; }
+:focus-visible {
+  outline: 2px dashed var(--c-ink);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* 3. Fond décoratif ======================================================= */
+/* Les deux calques Figma : volutes blanches (« 0 ») et bulles roses floues (« Vector »,
+   tourné de 14,82°), puis un voile blanc à 50 %. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--c-aqua);
+}
+.backdrop__group {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--screen-w);
+  height: 100%;
+  margin-left: calc(var(--screen-w) / -2);
+}
+.backdrop__swirls {
+  position: absolute;
+  left: -300px;
+  top: -54px;
+  width: 706.229px;
+  height: 1094.423px;
+  max-width: none;
+}
+.backdrop__blobs {
+  position: absolute;
+  /* boîte 899,455 px centrée en (−509 + 449,73 ; −64 + 449,73) */
+  left: calc(-509px + 449.727px - 382.874px);
+  top: calc(-64px + 449.727px - 382.874px);
+  width: 765.747px;
+  height: 765.747px;
+  max-width: none;
+  transform: rotate(14.82deg);
+}
+.backdrop__group--mirror { display: none; }
+.backdrop__veil {
+  position: absolute;
+  inset: 0;
+  background: var(--c-veil);
+}
+
+/* 4. Écran d'attente ===================================================== */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  transition: background-color 0.4s ease, opacity 0.5s ease;
+}
+.splash__logo {
+  position: relative;
+  width: 185px;
+  height: 152px;
+  transition: filter 0.6s ease, opacity 0.4s ease;
+}
+.splash__house { width: 185px; height: 152px; }
+.splash__word {
+  position: absolute;
+  left: 12px;            /* 118 − 106 dans la maquette */
+  top: 44px;             /* 389 − 345 */
+  font-family: var(--ff-display);
+  font-weight: 400;
+  font-size: var(--fs-logo);
+  line-height: 104px;
+  color: var(--c-lilac);
+  white-space: nowrap;
+}
+/* waiting screen 2 : logo flouté */
+.splash.is-blur .splash__logo { filter: blur(5px); }
+/* waiting screen 3 : écran blanc */
+.splash.is-white { background: var(--c-white); }
+.splash.is-white .splash__logo { opacity: 0; }
+.splash.is-done { opacity: 0; pointer-events: none; }
+.splash[hidden] { display: none; }
+/* Pas de barre du bas pendant l'intro (comme les waiting screens) */
+.tabbar { transition: opacity 0.4s ease, visibility 0.4s; }
+.is-intro .tabbar { opacity: 0; visibility: hidden; }
+
+/* 5. Composants partagés ================================================== */
+.view {
+  position: relative;
+  z-index: 1;
+  min-height: 100dvh;
+  padding-bottom: calc(var(--tabbar-h) + 32px);
+  animation: view-in var(--t-med) var(--ease) both;
+}
+.view:focus { outline: none; }
+@keyframes view-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Colonne de contenu : 390px sur mobile (largeur de la maquette) */
+.screen {
+  position: relative;
+  width: 100%;
+  max-width: var(--screen-w);
+  margin: 0 auto;
+}
+
+/* En-tête logo (Home, Mes cartes, À propos) : maison floutée + « Liesliv » + bande noire */
+.brand {
+  position: relative;
+  height: 197px;              /* bas de la bande titre (171 + 26) */
+}
+.brand__house {
+  position: absolute;
+  left: calc(50% - 113px);    /* x = 82 sur 390 */
+  top: -122px;
+  width: 277px;
+  height: 304px;
+  max-width: none;
+  pointer-events: none;
+}
+.brand__word {
+  position: absolute;
+  left: calc(50% - 78px);     /* x = 117 sur 390 */
+  top: 67px;
+  font-family: var(--ff-display);
+  font-weight: 400;
+  font-size: var(--fs-logo);
+  line-height: 104px;
+  color: var(--c-lilac);
+  white-space: nowrap;
+}
+.brand__word a { transition: color var(--t-fast) ease; }
+.brand__word a:hover { color: var(--c-ink); }
+.brand__label {
+  position: absolute;
+  left: 50%;
+  top: 171px;
+  transform: translateX(-50%);
+}
+
+/* « Bande » : texte coupé par un aplat (effet surligné de la maquette).
+   La hauteur de l'aplat est plus petite que la ligne de texte → lettres rognées. */
+.band {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: top;
+}
+.band > span { display: block; }
+
+/* Bande titre 24px blanc sur noir (Home / Mes cartes / À propos / étiquettes) */
+.band--label {
+  height: 19px;
+  padding: 0 1px;
+  background: var(--c-black);
+  color: var(--c-white);
+  font-size: var(--fs-label);
+}
+.band--label > span { line-height: 32px; margin-top: -6px; }
+
+/* Bandes 16px du bloc À propos (noir sur blanc ou blanc sur noir) */
+.band--note {
+  height: 12px;
+  background: var(--c-white);
+  color: var(--c-black);
+  font-size: var(--fs-body);
+}
+.band--note > span { line-height: 22px; margin-top: -5px; }
+.band--note.is-inverse { background: var(--c-black); color: var(--c-white); }
+.band--note.is-display {
+  height: 10px;
+  font-family: var(--ff-display);
+  font-weight: 400;
+}
+.band--note.is-display > span { line-height: 26px; margin-top: -10.5px; }
+
+/* 6. Home (scan) =========================================================== */
+.scan {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 86px;          /* 283 − 197 */
+  text-align: center;
+}
+.scan__prompt {
+  font-size: var(--fs-body);
+  line-height: 22px;
+  color: var(--c-ink);
+}
+.scan__frame {
+  position: relative;
+  width: 236px;
+  height: 236px;
+  margin-top: 27px;           /* 332 − 305 */
+  border: 3px solid var(--c-ink);
+  border-radius: var(--radius-scan);
+  overflow: hidden;
+  background: url("../assets/img/scan-placeholder.png") center / cover;
+  transition: transform var(--t-fast) var(--ease), box-shadow var(--t-fast) ease, border-color var(--t-fast) ease;
+}
+.scan__frame:hover { transform: scale(1.02); box-shadow: 0 10px 30px rgba(80, 80, 110, 0.18); }
+.scan__frame:active { transform: scale(0.99); }
+.scan__frame video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.scan__frame.is-live { border-color: var(--c-lilac); }
+.scan__hint {
+  max-width: 189px;
+  margin-top: 27px;           /* 595 − 568 */
+  font-size: var(--fs-body);
+  line-height: 22px;
+  color: var(--c-ink-30);
+}
+.scan__status {
+  min-height: 22px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--c-ink);
+}
+
+/* 7. À propos ============================================================== */
+.about {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 29px 0 0;          /* 226 − 197 */
+  text-align: center;
+}
+.about__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.about__text {
+  width: 272px;
+  margin-top: 50px;
+  text-align: left;
+  color: var(--c-ink);
+}
+.about__text p + p { margin-top: 1lh; }   /* ligne vide entre paragraphes */
+.about__credits {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 66px;
+  width: 207px;
+  margin-top: 50px;
+}
+.about__group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 21px;
+  width: 100%;
+}
+.about__stack { display: flex; flex-direction: column; align-items: center; }
+.about__credits a.band { transition: background-color var(--t-fast) ease, color var(--t-fast) ease; }
+.about__credits a.band:hover { background: var(--c-lilac); color: var(--c-white); }
+
+/* 8. Mes cartes ============================================================ */
+.deck {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 14px;
+  padding: 5px 24px 0;        /* grille à x = 24, y = 202 */
+}
+.deck__card {
+  position: relative;
+  display: block;
+  aspect-ratio: 163.5 / 282.2;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  transition: transform var(--t-med) var(--ease), box-shadow var(--t-med) var(--ease);
+  -webkit-tap-highlight-color: transparent; /* pas de voile sombre au toucher (iOS) */
+}
+.deck__card.is-oeuvre { aspect-ratio: 163.5 / 273.2; } /* cartes du paquet Œuvres un peu moins hautes (Figma) */
+.deck__card img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;           /* comme Figma : visuel étiré au cadre, bords verts conservés */
+  transition: transform var(--t-med) var(--ease);
+}
+.deck__card:hover,
+.deck__card:focus-visible {
+  transform: translateY(-4px) rotate(-1deg);
+  box-shadow: 0 14px 28px rgba(80, 80, 110, 0.22);
+}
+.deck__card:hover img { transform: scale(1.03); }
+.deck__card:focus-visible { outline-offset: 3px; border-radius: var(--radius-card); }
+
+/* Bouton de tri, aligné sur la bande « Mes cartes », bord droit de la grille.
+   shortcut: icône absente de la maquette 354:952, dessinée ici ; à remplacer si elle est maquettée. */
+.sort-btn {
+  position: absolute;
+  top: 164px;
+  right: 24px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--c-ink);
+  transition: background-color var(--t-fast) ease, color var(--t-fast) ease;
+}
+.sort-btn:hover { color: var(--c-lilac); }
+.sort-btn[aria-pressed="true"] { background: var(--c-black); color: var(--c-white); }
+
+/* 9. Fiche ================================================================= */
+.fiche { padding-top: var(--head-top); }
+.fiche__head {
+  position: relative;
+  height: 76px;               /* image à y = 144 */
+  padding: 0 var(--gutter-title);
+}
+.fiche__title {
+  padding-top: 9px;
+  padding-right: 40px;
+  font-family: var(--ff-display);
+  font-weight: 400;
+  font-size: var(--fs-title);
+  line-height: 1.6;
+  color: var(--c-ink);
+  white-space: nowrap;
+}
+.fiche__title.is-big {
+  padding-top: 5px;
+  padding-left: 0;
+  margin-left: -1px;          /* x = 26 au lieu de 27 */
+  font-size: var(--fs-title-big);
+}
+.plus-btn {
+  position: absolute;
+  right: 26px;                /* « + » à x = 342 */
+  top: 5px;
+  width: 24px;
+  height: 52px;
+  font-family: var(--ff-display);
+  font-size: 40px;
+  line-height: 52px;
+  color: var(--c-ink);
+  transform-origin: 50% 33px; /* centre réel du glyphe « + » (Homoneta 40px, ligne 52px) : tourne sur place */
+  transition: transform var(--t-fast) var(--ease), color var(--t-fast) ease;
+}
+.plus-btn:hover { transform: rotate(90deg); color: var(--c-lilac); }
+
+.fiche__media {
+  position: relative;
+  margin: 0 var(--gutter-img);
+}
+.fiche__img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 345 / 259;
+  object-fit: cover;
+  border-radius: var(--radius-img);
+}
+.fiche__tag {
+  position: absolute;
+  right: 0;
+  bottom: -7px;               /* bande y = 391 → 410, image jusqu'à 403 */
+}
+.fiche__list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 23px var(--gutter-list) 0;   /* liste à y = 426 */
+}
+.res + .res {
+  padding-top: 14px;
+  border-top: 1px solid var(--c-ink);
+}
+.res__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: var(--fs-meta);
+  line-height: 15px;
+  color: var(--c-ink-30);
+}
+.res__link {
+  display: inline-block;
+  max-width: 100%;
+  padding: 4px 0;
+  font-family: var(--ff-display);
+  font-weight: 400;
+  font-size: var(--fs-link);
+  line-height: var(--lh-link);
+  color: var(--c-ink);
+  white-space: pre-line;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: color var(--t-fast) ease, text-decoration-color var(--t-fast) ease;
+}
+.res__link::after {
+  content: " ↗";
+  font-family: var(--ff-text);
+  font-size: 14px;
+  opacity: 0;
+  transition: opacity var(--t-fast) ease;
+}
+.res__link:hover,
+.res__link:focus-visible { color: var(--c-lilac); text-decoration-color: currentColor; }
+.res__link:hover::after,
+.res__link:focus-visible::after { opacity: 1; }
+.res__source {
+  font-size: var(--fs-meta);
+  line-height: 15px;
+  color: var(--c-lilac-81);
+}
+
+/* Overlay de fiche (« + ») */
+.sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 69px;
+  bottom: var(--tabbar-h);
+  z-index: 20;
+  overflow: hidden;
+  background: var(--c-sheet);
+  -webkit-backdrop-filter: blur(7.5px);
+  backdrop-filter: blur(7.5px);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.3s ease, transform 0.4s var(--ease);
+}
+.sheet[hidden] { display: none; }
+.sheet.is-open { opacity: 1; transform: none; }
+.sheet__glyph {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: var(--screen-w);
+  height: 705px;
+  margin-left: calc(var(--screen-w) / -2);
+  max-width: none;
+  pointer-events: none;
+}
+.sheet__inner {
+  position: relative;
+  height: 100%;
+  max-width: var(--screen-w);
+  margin: 0 auto;
+  padding: 0 34px 24px 27px;
+  overflow-y: auto;
+}
+.sheet__head { position: relative; height: 62px; }
+.sheet__title {
+  padding-top: 9px;
+  font-family: var(--ff-display);
+  font-weight: 400;
+  font-size: var(--fs-title);
+  line-height: 1.6;
+  color: var(--c-ink);
+  white-space: nowrap;
+}
+.sheet__title.is-big { padding-top: 5px; margin-left: -1px; font-size: var(--fs-title-big); }
+.sheet__close {
+  position: absolute;
+  left: 313px;                /* × à x = 348 (+ zone tactile) */
+  top: 30px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-left: -8px;
+  border-radius: 50%;
+  transition: transform var(--t-fast) var(--ease), background-color var(--t-fast) ease;
+}
+.sheet__close img { width: 11.813px; height: 11.822px; }
+.sheet__close:hover { transform: rotate(90deg); background: rgba(80, 80, 110, 0.1); }
+.sheet__dates {
+  padding-left: 2px;          /* x = 29 */
+  font-size: var(--fs-body);
+  line-height: 22px;
+  color: var(--c-ink-30);
+}
+.sheet__text {
+  max-width: 329px;
+  margin-top: 32px;           /* y = 116 */
+  font-size: var(--fs-body);
+  color: var(--c-ink);
+}
+
+/* 10. Barre du bas + menu ================================================== */
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  height: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--c-green);
+}
+.tabbar__home {
+  position: absolute;
+  left: 50%;
+  top: 15px;                  /* icône 43 × 33 à y = 18 (+ marge de flou 3px) */
+  width: 49px;
+  height: 39px;
+  margin-left: -24.5px;
+  border-radius: 6px;
+  transition: transform var(--t-fast) var(--ease);
+}
+.tabbar__home:hover { transform: translateY(-3px); }
+.tabbar__home[aria-expanded="true"] { transform: translateY(-3px) scale(1.06); }
+
+.menu {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 14px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  transform: translateX(-50%);
+  animation: menu-in 0.3s var(--ease) both;
+}
+.menu[hidden] { display: none; }
+@keyframes menu-in {
+  from { opacity: 0; transform: translate(-50%, 10px); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
+}
+.band--menu {
+  height: 17px;
+  padding: 0 1px;
+  background: var(--c-white);
+  color: var(--c-black);
+  font-weight: 400;
+  font-size: var(--fs-label);
+  line-height: 32px;
+  transition: background-color var(--t-fast) ease, color var(--t-fast) ease;
+}
+.band--menu > span { margin-top: -8px; }
+.band--menu:hover,
+.band--menu[aria-current="page"] { background: var(--c-black); color: var(--c-white); }
+
+/* 11. Responsive =========================================================== */
+
+/* Petits mobiles (< 375px) : on réduit légèrement les grands textes */
+@media (max-width: 374px) {
+  :root { --fs-title: 32px; --fs-title-big: 34px; }
+  .sheet__close { left: auto; right: 22px; }
+}
+
+/* Tablette */
+@media (min-width: 700px) {
+  :root { --screen-w: 640px; }
+  .backdrop__group { width: 390px; margin-left: 0; left: 0; }
+  .backdrop__group--mirror {
+    display: block;
+    left: auto;
+    right: 0;
+    transform: scaleX(-1) translateY(-120px);
+  }
+  .brand__word a { display: inline-block; }
+  .deck { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding: 32px 32px 0; }
+  .sort-btn { right: 32px; }
+  .about__text { width: 460px; }
+  .fiche__head { padding: 0 40px; }
+  .plus-btn { right: 40px; }
+  .fiche__media { margin: 0 34px; }
+  .fiche__list { margin: 32px 50px 0; }
+  .sheet__glyph { width: 390px; margin-left: 0; left: 0; }
+  .sheet__inner { padding: 0 40px 24px; }
+  .sheet__head { max-width: none; }
+  .sheet__close { left: auto; right: 0; }
+  .sheet__text { max-width: 460px; font-size: 18px; }
+}
+
+/* Desktop : fiche en deux colonnes, cartes sur 5 colonnes */
+@media (min-width: 1100px) {
+  :root { --screen-w: 1080px; }
+  .deck { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; padding: 40px 0 0; }
+  .sort-btn { right: 0; }
+  .about__text { width: 520px; }
+
+  .fiche { padding-top: 56px; }
+  .fiche__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 56px;
+    align-items: start;
+    padding: 0 40px;
+  }
+  .fiche__head { padding: 0 40px; height: 96px; }
+  .fiche__media { margin: 0; position: sticky; top: 32px; }
+  .fiche__list { margin: 0; padding-top: 4px; }
+  .sheet { top: 56px; }
+  .sheet__glyph { width: 470px; height: 850px; }
+  .sheet__text { font-size: 20px; max-width: 560px; }
+}
+
+/* 12. Mouvement réduit ===================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

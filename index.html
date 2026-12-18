@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Liesliv</title>
+  <meta name="description" content="Liesliv — jeu de cartes et outil de médiation sur la culture queer.">
+  <meta name="theme-color" content="#bcfff9">
+  <link rel="icon" href="assets/svg/house.svg" type="image/svg+xml">
+  <link rel="preload" href="font/Homoneta-Regular.otf" as="font" type="font/otf" crossorigin>
+  <link rel="preload" href="font/Satoshi-Bold.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Fond décoratif commun à tous les écrans (bulles roses + volutes + voile blanc) -->
+  <div class="backdrop" aria-hidden="true">
+    <div class="backdrop__group">
+      <img class="backdrop__swirls" src="assets/svg/bg-swirls.svg" alt="">
+      <img class="backdrop__blobs" src="assets/svg/bg-blobs.svg" alt="">
+    </div>
+    <div class="backdrop__group backdrop__group--mirror">
+      <img class="backdrop__swirls" src="assets/svg/bg-swirls.svg" alt="">
+      <img class="backdrop__blobs" src="assets/svg/bg-blobs.svg" alt="">
+    </div>
+    <div class="backdrop__veil"></div>
+  </div>
+
+  <!-- Écran d'attente (waiting screens 1 → 2 → 3) -->
+  <div class="splash" id="splash" aria-hidden="true">
+    <div class="splash__logo">
+      <img class="splash__house" src="assets/svg/house.svg" alt="" width="185" height="152">
+      <span class="splash__word">Liesliv</span>
+    </div>
+  </div>
+
+  <!-- Vue courante, rendue par js/app.js selon l'URL (#/…) -->
+  <main class="view" id="view" tabindex="-1"></main>
+
+  <!-- Overlay de fiche (bouton « + ») -->
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+    <img class="sheet__glyph" src="assets/svg/overlay-f.svg" alt="" aria-hidden="true">
+    <div class="sheet__inner">
+      <div class="sheet__head">
+        <h2 class="sheet__title" id="sheet-title"></h2>
+        <button class="icon-btn sheet__close" type="button" aria-label="Fermer">
+          <img src="assets/svg/close.svg" alt="" width="12" height="12">
+        </button>
+      </div>
+      <p class="sheet__dates"></p>
+      <p class="sheet__text"></p>
+    </div>
+  </div>
+
+  <!-- Barre du bas + menu burger -->
+  <nav class="tabbar" aria-label="Navigation principale">
+    <ul class="menu" id="menu" hidden>
+      <li><a class="band band--menu" href="#/"><span>Home</span></a></li>
+      <li><a class="band band--menu" href="#/mes-cartes"><span>Mes cartes</span></a></li>
+      <li><a class="band band--menu" href="#/a-propos"><span>A propos</span></a></li>
+    </ul>
+    <button class="tabbar__home" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">
+      <img src="assets/svg/home-icon.svg" alt="" width="49" height="39">
+    </button>
+  </nav>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
