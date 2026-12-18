@@ -331,6 +331,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: var(--band-gap);        /* bandes empilées : un filet d'air entre chaque ligne */
 }
 .about__text {
   width: 272px;
@@ -354,7 +355,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   gap: 21px;
   width: 100%;
 }
-.about__stack { display: flex; flex-direction: column; align-items: center; }
+.about__stack { display: flex; flex-direction: column; align-items: center; gap: var(--band-gap); }
+.about { --band-gap: 6px; }
 .about__credits a.band { transition: background-color var(--t-fast) ease, color var(--t-fast) ease; }
 .about__credits a.band:hover { background: var(--c-lilac); color: var(--c-white); }
 
