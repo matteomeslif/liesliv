@@ -257,19 +257,19 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* Bandes 16px du bloc À propos (noir sur blanc ou blanc sur noir) */
 .band--note {
-  height: 12px;
+  height: auto;               /* bande assez haute pour lire la lettre entière */
+  padding: 1px 4px;
   background: var(--c-white);
   color: var(--c-black);
   font-size: var(--fs-body);
 }
-.band--note > span { line-height: 22px; margin-top: -5px; }
+.band--note > span { line-height: 20px; }
 .band--note.is-inverse { background: var(--c-black); color: var(--c-white); }
 .band--note.is-display {
-  height: 10px;
   font-family: var(--ff-display);
   font-weight: 400;
 }
-.band--note.is-display > span { line-height: 26px; margin-top: -10.5px; }
+.band--note.is-display > span { line-height: 24px; }
 
 /* 6. Home (scan) =========================================================== */
 .scan {
