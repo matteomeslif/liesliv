@@ -115,7 +115,7 @@ window.LIESLIV = {
       links: [
         { type: "Article", year: "2026", title: "Monique Wittig", source: "Wikipédia", url: "https://fr.wikipedia.org/wiki/Monique_Wittig" },
         { type: "Site officiel", year: "2025", title: "Monique Wittig", source: "Monique Wittig", url: "https://www.moniquewittig.com/fr/homepage_fr/" },
-        { type: "Podcast", year: "2023", title: "Avoir raison avec... Monique Wittig", source: "Radio France", url: "https://www.moniquewittig.com/fr/homepage_fr/" },
+        { type: "Podcast", year: "2023", title: "Avoir raison avec... Monique Wittig", source: "Radio France", url: "https://www.radiofrance.fr/franceculture/podcasts/avoir-raison-avec/monique-oubliee-wittig-retrouvee-6252500" },
         { type: "Podcast", year: "2021", title: "Sexy Wittig", source: "Binge", url: "https://www.binge.audio/podcast/camille/sexy-wittig" }
       ]
     },
@@ -143,7 +143,7 @@ window.LIESLIV = {
       dates: "1972",
       bio: "Ses photographies mettent en scène des modèles féminins, dont elle-même, questionnant sans cesse le statut de femme noire et lesbienne au sein de la société sud-africaine. L’artiste qui revendique son art comme de l’« activisme visuel ».",
       links: [
-        { type: "Article", year: "2026", title: "Zanele Muholi", source: "Zanele Muholi", url: "https://nantenetraore.com/" },
+        { type: "Article", year: "2026", title: "Zanele Muholi", source: "Wikipédia", url: "https://fr.wikipedia.org/wiki/Zanele_Muholi" },
         { type: "Podcast", year: "2026", title: "Zanele Muholi, photographe", source: "Radio France", url: "https://www.radiofrance.fr/franceculture/podcasts/les-midis-de-culture-l-invite-e/zanele-muholi-photographier-l-afrique-queer-et-trans-4436961" }
       ]
     },
@@ -185,7 +185,7 @@ window.LIESLIV = {
       links: [
         { type: "Site officiel", year: "2026", title: "La Mutinerie", source: "La Mutinerie", url: "https://www.lamutinerie.eu/" },
         { type: "Réseau", year: "2026", title: "lamutinerieparis", source: "Instagram", url: "https://www.instagram.com/lamutinerieparis/" },
-        { type: "Vidéo", year: "2022", title: "90's Lesbians in Paris", source: "Anna La Chocha Albelo", url: "https://www.instagram.com/lamutinerieparis/" }
+        { type: "Vidéo", year: "2022", title: "90's Lesbians in Paris", source: "Anna La Chocha Albelo", url: "https://www.youtube.com/watch?v=sPBPyy71xr0" }
       ]
     },
     {
@@ -214,7 +214,7 @@ window.LIESLIV = {
       bio: "La librairie est engagée dans la défense et la mise en valeurs des minorités par le biais des littératures. On retrouve donc une classification habituelle (roman, essais, poésie, …) dans une perspective militante.",
       links: [
         { type: "Site officiel", year: "2026", title: "Les Vagues, librairie queer", source: "Les Vagues, librairie queer", url: "https://lesvagueslibrairiequeer.wordpress.com/" },
-        { type: "Réseau", year: "2026", title: "lesvagues_librairie_queer", source: "Instagram", url: "https://www.instagram.com/lamutinerieparis/" }
+        { type: "Réseau", year: "2026", title: "lesvagues_librairie_queer", source: "Instagram", url: "https://www.instagram.com/lesvagues_librairie_queer/" }
       ]
     },
     {
@@ -317,7 +317,7 @@ window.LIESLIV = {
       dates: "1991",
       bio: "“Untitled” (7 Days of Bloodworks) par Felix Gonzalez-Torres, qui semble à première vue relever d’une démarche proche de l’art minimal, est le relevé, pendant une semaine, de la baisse inéluctable du taux de lymphocytes T dans le sang de l’artiste, infecté par le virus.",
       links: [
-        { type: "Présentation d’œuvre", year: "2026", title: "Untitled (7 Days of Bloodworks)", source: "Pinault Collection", url: "https://en.wikipedia.org/wiki/Paris_Is_Burning_(film)" },
+        { type: "Présentation d’œuvre", year: "2026", title: "Untitled (7 Days of Bloodworks)", source: "Pinault Collection", url: "https://lesoeuvres.pinaultcollection.com/fr/node/2795" },
         { type: "Photos", year: "2019", title: "Untitled (7 Days of Bloodworks)", source: "The Felix Gonzales-Torres Foundation", url: "https://www.felixgonzalez-torresfoundation.org/works/untitled-7-days-of-bloodworks" }
       ]
     },
@@ -361,7 +361,7 @@ window.LIESLIV = {
       dates: "1989",
       bio: "Cette fresque murale a été réalisée par l’artiste et activiste social américain Keith Haring en 1989. Située à côté du musée du Museu d’Art Contemporani de Barcelona, elle a été peinte pour sensibiliser à l’épidémie de sida.",
       links: [
-        { type: "Article", year: "2026", title: "Todos Juntos Podemos Parar\nel SIDA", source: "Wikipédia", url: "https://youtu.be/ELxtDruXj70?si=a6u81-SpVOmHlR_I" },
+        { type: "Article", year: "2026", title: "Todos Juntos Podemos Parar\nel SIDA", source: "Wikipédia", url: "https://en.wikipedia.org/wiki/Todos_Juntos_Podemos_Parar_el_SIDA" },
         { type: "Présentation d’œuvre", year: "1997", title: "Todos Juntos Podemos Parar\nel SIDA", source: "Macba", url: "https://www.macba.cat/en/obra/r1465-todos-juntos-podemos-parar-el-sida/" },
         { type: "Vidéo", year: "2025", title: "Cabinet VR - Todos Juntos Podemos\nParar el SIDA", source: "Infamint", url: "https://youtu.be/jyGuTF72xOA?si=JDgKTgKiTAfN5-1D" },
         { type: "Vidéo", year: "2014", title: "Keith Haring en Barcelona 1989", source: "Cesar de Melero", url: "https://youtu.be/T-sEg_b3Fic?si=1dUx2R1Bj9JafCIy" }
