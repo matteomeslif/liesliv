@@ -24,6 +24,14 @@
 
   const findCard = (slug) => cards.find((c) => c.slug === slug);
 
+  /* Titre sur une seule ligne (onglet, textes alternatifs) */
+  const flat = (str) => String(str).replace(/\n/g, " ");
+
+  /* Première visite : « Scanne ta première carte ! » tant qu'aucune fiche n'a été ouverte */
+  const SEEN_KEY = "liesliv:carte-vue";
+  const hasSeenCard = () => { try { return localStorage.getItem(SEEN_KEY) === "1"; } catch (e) { return false; } };
+  const markCardSeen = () => { try { localStorage.setItem(SEEN_KEY, "1"); } catch (e) { /* stockage indisponible */ } };
+
   /* « Mes cartes » : toutes les cartes, ordre de data.js (= Figma), ou triées par catégorie */
   const TAG_ORDER = ["Figure", "Lieu", "Œuvre"];
   let sortByTag = false;
@@ -44,7 +52,7 @@
       <div class="screen">
         ${brand("Home")}
         <section class="scan" aria-label="Scanner une carte">
-          <h2 class="scan__prompt">Scanne une carte</h2>
+          <h2 class="scan__prompt">${hasSeenCard() ? "Scanne une carte" : "Scanne ta première carte !"}</h2>
           <button class="scan__frame" type="button" id="scan-btn" aria-label="Activer la caméra pour scanner le QR code"></button>
           <p class="scan__hint">Vise le QR code en bas à droite de la carte</p>
           <p class="scan__status" id="scan-status" role="status" aria-live="polite"></p>
@@ -103,7 +111,7 @@
               (c) => `
             <li data-slug="${c.slug}">
               <a class="deck__card${c.tag === "Œuvre" ? " is-oeuvre" : ""}" href="#/carte/${c.slug}">
-                <img src="${c.card}" alt="Carte ${esc(c.title)}" loading="lazy" width="164" height="282">
+                <img src="${c.card}" alt="Carte ${esc(flat(c.title))}" loading="lazy" width="164" height="282">
               </a>
             </li>`
             )
@@ -132,17 +140,17 @@
   }
 
   function renderCard(card) {
-    const titleClass = card.big ? " is-big" : "";
+    const titleClass = (card.big ? " is-big" : "") + (card.twoLines ? " is-2lines" : "");
     const focus = card.focus ? ` style="object-position:${card.focus}"` : "";
     return `
       <article class="screen fiche">
-        <header class="fiche__head">
+        <header class="fiche__head${card.twoLines ? " is-2lines" : ""}">
           <h1 class="fiche__title${titleClass}">${esc(card.title)}</h1>
-          <button class="plus-btn" type="button" data-open-sheet aria-haspopup="dialog" aria-label="En savoir plus sur ${esc(card.title)}">+</button>
+          <button class="plus-btn" type="button" data-open-sheet aria-haspopup="dialog" aria-label="En savoir plus sur ${esc(flat(card.title))}">+</button>
         </header>
         <div class="fiche__body">
           <figure class="fiche__media" style="margin-block:0">
-            <img class="fiche__img" src="${card.image}" alt="${esc(card.title)}"${focus} width="345" height="259">
+            <img class="fiche__img" src="${card.image}" alt="${esc(flat(card.title))}"${focus} width="345" height="259">
             <span class="fiche__tag band band--label"><span>${esc(card.tag)}</span></span>
           </figure>
           <ul class="fiche__list" aria-label="Ressources">
@@ -170,6 +178,7 @@
     const title = sheet.querySelector(".sheet__title");
     title.textContent = card.title;
     title.classList.toggle("is-big", !!card.big);
+    title.classList.toggle("is-2lines", !!card.twoLines);
     sheet.querySelector(".sheet__dates").textContent = card.dates;
     sheet.querySelector(".sheet__text").textContent = card.bio;
     sheet.hidden = false;
@@ -287,7 +296,8 @@
       html = renderDeck(); current = "#/mes-cartes"; title = "Mes cartes — Liesliv";
     } else if (page === "carte" && findCard(slug)) {
       const card = findCard(slug);
-      html = renderCard(card); current = null; title = `${card.title} — Liesliv`;
+      html = renderCard(card); current = null; title = `${flat(card.title)} — Liesliv`;
+      markCardSeen();
     } else {
       html = renderHome();
     }

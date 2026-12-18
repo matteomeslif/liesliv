@@ -432,6 +432,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   margin-left: -1px;          /* x = 26 au lieu de 27 */
   font-size: var(--fs-title-big);
 }
+/* Titre sur deux lignes (Todos Juntos Podemos Parar el SIDA) : image à y = 185 */
+.fiche__head.is-2lines { height: 117px; }
+.fiche__title.is-2lines { padding-top: 6px; padding-right: 0; line-height: 45px; white-space: pre; }
 .plus-btn {
   position: absolute;
   right: 26px;                /* « + » à x = 342 */
@@ -560,6 +563,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   color: var(--c-ink);
   white-space: nowrap;
 }
+.sheet__head:has(.is-2lines) { height: auto; padding-bottom: 12px; }
+.sheet__title.is-2lines { padding-top: 6px; line-height: 45px; white-space: pre; }
 .sheet__title.is-big { padding-top: 5px; margin-left: -1px; font-size: var(--fs-title-big); }
 .sheet__close {
   position: absolute;
