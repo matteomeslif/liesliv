@@ -257,19 +257,20 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* Bandes 16px du bloc À propos (noir sur blanc ou blanc sur noir) */
 .band--note {
-  height: auto;               /* bande assez haute pour lire la lettre entière */
-  padding: 1px 4px;
+  height: 12px;               /* même hauteur pour toutes les bandes */
+  overflow: visible;          /* le texte déborde de la bande sans être coupé */
+  padding: 0 4px;
   background: var(--c-white);
   color: var(--c-black);
   font-size: var(--fs-body);
 }
-.band--note > span { line-height: 20px; }
+.band--note > span { line-height: 12px; }   /* texte centré sur la bande */
 .band--note.is-inverse { background: var(--c-black); color: var(--c-white); }
 .band--note.is-display {
   font-family: var(--ff-display);
   font-weight: 400;
 }
-.band--note.is-display > span { line-height: 24px; }
+.band--note.is-display > span { line-height: 12px; }
 
 /* 6. Home (scan) =========================================================== */
 .scan {
@@ -356,7 +357,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   width: 100%;
 }
 .about__stack { display: flex; flex-direction: column; align-items: center; gap: var(--band-gap); }
-.about { --band-gap: 6px; }
+.about { --band-gap: 10px; }   /* laisse la place au texte qui dépasse des bandes */
 .about__credits a.band { transition: background-color var(--t-fast) ease, color var(--t-fast) ease; }
 .about__credits a.band:hover { background: var(--c-lilac); color: var(--c-white); }
 
