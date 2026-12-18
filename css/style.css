@@ -228,8 +228,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   color: var(--c-lilac);
   white-space: nowrap;
 }
-.brand__word a { transition: color var(--t-fast) ease; }
-.brand__word a:hover { color: var(--c-ink); }
 .brand__label {
   position: absolute;
   left: 50%;
@@ -445,10 +443,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   font-size: 40px;
   line-height: 52px;
   color: var(--c-ink);
-  transform-origin: 50% 33px; /* centre réel du glyphe « + » (Homoneta 40px, ligne 52px) : tourne sur place */
+  transform-origin: 12px 24.4px; /* centre de l'encre du « + » (Homoneta 40px, ligne 52px) : tourne sur place */
   transition: transform var(--t-fast) var(--ease), color var(--t-fast) ease;
 }
-.plus-btn:hover { transform: rotate(90deg); color: var(--c-lilac); }
+.plus-btn:hover,
+.plus-btn:focus-visible { transform: rotate(45deg); color: var(--c-lilac); }   /* « + » → « × » */
 
 .fiche__media {
   position: relative;
@@ -665,7 +664,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     right: 0;
     transform: scaleX(-1) translateY(-120px);
   }
-  .brand__word a { display: inline-block; }
   .deck { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding: 32px 32px 0; }
   .sort-btn { right: 32px; }
   .about__text { width: 460px; }

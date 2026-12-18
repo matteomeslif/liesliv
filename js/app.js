@@ -41,7 +41,7 @@
   const brand = (label, isHeading = true) => `
     <header class="brand">
       <img class="brand__house" src="assets/svg/logo-house.svg" alt="" aria-hidden="true">
-      <p class="brand__word"><a href="#/" aria-label="Liesliv — accueil">Liesliv</a></p>
+      <p class="brand__word">Liesliv</p>
       <${isHeading ? "h1" : "p"} class="brand__label band band--label"><span>${esc(label)}</span></${isHeading ? "h1" : "p"}>
     </header>`;
 
