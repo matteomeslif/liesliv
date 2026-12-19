@@ -264,7 +264,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   color: var(--c-black);
   font-size: var(--fs-body);
 }
-.band--note > span { line-height: 12px; }   /* texte centré sur la bande */
+.band--note > span { position: relative; z-index: 1; line-height: 12px; }   /* texte centré, au-dessus des bandes voisines */
 .band--note.is-inverse { background: var(--c-black); color: var(--c-white); }
 .band--note.is-display {
   font-family: var(--ff-display);
@@ -357,7 +357,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   width: 100%;
 }
 .about__stack { display: flex; flex-direction: column; align-items: center; gap: var(--band-gap); }
-.about { --band-gap: 10px; }   /* laisse la place au texte qui dépasse des bandes */
+.about { --band-gap: 2px; }   /* 2px entre les bandes blanches empilées */
+.about__stack + .about__stack { margin-top: 16px; }   /* « Bye bye binarie… » et « Nathalie… » bien séparés */
 .about__credits a.band { transition: background-color var(--t-fast) ease, color var(--t-fast) ease; }
 .about__credits a.band:hover { background: var(--c-lilac); color: var(--c-white); }
 
