@@ -308,39 +308,44 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .scan__frame.is-live { border-color: var(--c-lilac); }
 
-/* Pop-up d'erreur dans le cadre de scan : voile flouté + carte blanche */
+/* Pop-up d'erreur dans le cadre de scan : voile flouté + carte blanche centrée,
+   qui déborde de 5px à gauche et à droite du cadre. Pas d'effet au survol. */
+.scan__frame.has-alert { overflow: visible; }
+.scan__frame.has-alert:hover,
+.scan__frame.has-alert:active { transform: none; box-shadow: none; }
 .scan__alert {
   position: absolute;
   inset: 0;
   z-index: 1;
-  display: grid;
-  place-items: center;
-  padding: 14px;
+  border-radius: calc(var(--radius-scan) - 3px);
   background: rgba(255, 255, 255, 0.45);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
-  animation: scan-alert-in 0.35s var(--ease) both;
+  animation: scan-alert-in 0.3s ease both;
 }
 .scan__alert-box {
+  position: absolute;
+  top: 50%;
+  left: -8px;                 /* 3px de bordure + 5px de débord */
+  right: -8px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  width: 100%;
   padding: 18px 14px 16px;
   border-radius: 18px;
   background: var(--c-white);
   box-shadow: 0 12px 28px rgba(80, 80, 110, 0.22);
+  transform: translateY(-50%);
 }
 .scan__alert-text {
   font-size: 14px;
   line-height: 19px;
   color: var(--c-ink);
 }
-.scan__frame.has-alert:hover .scan__alert-box { transform: none; }
 @keyframes scan-alert-in {
-  from { opacity: 0; transform: scale(0.96); }
-  to   { opacity: 1; transform: none; }
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
 .scan__hint {
   max-width: 189px;
