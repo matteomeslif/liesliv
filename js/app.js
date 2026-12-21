@@ -110,7 +110,7 @@
             .map(
               (c) => `
             <li data-slug="${c.slug}">
-              <a class="deck__card${c.tag === "Œuvre" ? " is-oeuvre" : ""}" href="#/carte/${c.slug}">
+              <a class="deck__card" href="#/carte/${c.slug}">
                 <img src="${c.card}" alt="Carte ${esc(flat(c.title))}" loading="lazy" width="164" height="282">
               </a>
             </li>`
