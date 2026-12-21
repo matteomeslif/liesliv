@@ -297,8 +297,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   background: url("../assets/img/scan-placeholder.png") center / cover;
   transition: transform var(--t-fast) var(--ease), box-shadow var(--t-fast) ease, border-color var(--t-fast) ease;
 }
-.scan__frame:hover { transform: scale(1.02); box-shadow: 0 10px 30px rgba(80, 80, 110, 0.18); }
-.scan__frame:active { transform: scale(0.99); }
+.scan__frame:hover { transform: scale(1.01); box-shadow: 0 6px 18px rgba(80, 80, 110, 0.14); }
+.scan__frame:active { transform: scale(0.995); }
 .scan__frame video {
   position: absolute;
   inset: 0;
@@ -428,10 +428,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .deck__card:hover,
 .deck__card:focus-visible {
-  transform: translateY(-4px) rotate(-1deg);
-  box-shadow: 0 14px 28px rgba(80, 80, 110, 0.22);
+  transform: translateY(-2px) rotate(-0.5deg);
+  box-shadow: 0 8px 18px rgba(80, 80, 110, 0.16);
 }
-.deck__card:hover img { transform: scale(1.03); }
+.deck__card:hover img { transform: scale(1.015); }
 .deck__card:focus-visible { outline-offset: 3px; border-radius: var(--radius-card); }
 
 /* Bouton de tri, aligné sur la bande « Mes cartes », bord droit de la grille.
@@ -689,8 +689,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   border-radius: 6px;
   transition: transform var(--t-fast) var(--ease);
 }
-.tabbar__home:hover { transform: translateY(-3px); }
-.tabbar__home[aria-expanded="true"] { transform: translateY(-3px) scale(1.06); }
+.tabbar__home:hover { transform: translateY(-2px); }
+.tabbar__home[aria-expanded="true"] { transform: translateY(-2px) scale(1.03); }
 
 .menu {
   position: absolute;
