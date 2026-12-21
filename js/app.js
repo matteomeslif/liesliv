@@ -137,7 +137,7 @@
 
   const sortOption = (s) => `
             <li>
-              <button class="band band--menu" type="button" data-sort="${s.id}"${s.id === sortId ? ' aria-current="true"' : ""}${s.soon ? " disabled" : ""}><span>${esc(s.label)}</span></button>${s.soon ? '<small class="sort-menu__soon">bientôt</small>' : ""}
+              <button class="band band--menu" type="button" data-sort="${s.id}"${s.id === sortId ? ' aria-current="true"' : ""}${s.soon ? " disabled" : ""}><span>${esc(s.label)}</span></button>
             </li>`;
 
   /* Change de tri, avec glissement des cartes vers leur nouvelle place (technique FLIP) */
