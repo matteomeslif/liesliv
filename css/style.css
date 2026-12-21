@@ -599,7 +599,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* 10. Barre du bas + menu ================================================== */
 /* Barre du bas (Figma 561:153) : forme verte qui remonte en arrondi sur les côtés,
-   floutée (flou de calque 5px). Le SVG inclut 10px de marge pour le flou. */
+   floutée en haut seulement (flou de calque 5px), collée aux bords de l'écran. */
 .tabbar {
   position: fixed;
   left: 0;
@@ -613,7 +613,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .tabbar::before {
   content: "";
   position: absolute;
-  inset: -10px -10px 0;
+  inset: -10px 0 0;          /* 10px au-dessus pour le flou du haut ; collée à gauche, à droite et en bas */
   background: url("../assets/svg/tabbar-bg.svg") 0 0 / 100% 100% no-repeat;
 }
 .tabbar > * { pointer-events: auto; }
