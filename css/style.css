@@ -43,7 +43,8 @@
 
   /* Espacements & dimensions issus de la maquette */
   --screen-w: 390px;        /* largeur de référence */
-  --tabbar-h: 70px;
+  --tabbar-h: 70px;         /* hauteur utile (bande verte pleine) */
+  --tabbar-shape-h: 142px;  /* hauteur de la forme verte, épaules comprises */
   --head-top: 68px;         /* haut de l'en-tête de fiche */
   --gutter-img: 22px;       /* marge image de fiche */
   --gutter-title: 27px;     /* marge titre de fiche */
@@ -597,20 +598,29 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 
 /* 10. Barre du bas + menu ================================================== */
+/* Barre du bas (Figma 561:153) : forme verte qui remonte en arrondi sur les côtés,
+   floutée (flou de calque 5px). Le SVG inclut 10px de marge pour le flou. */
 .tabbar {
   position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
   z-index: 30;
-  height: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px));
+  height: calc(var(--tabbar-shape-h) + env(safe-area-inset-bottom, 0px));
   padding-bottom: env(safe-area-inset-bottom, 0px);
-  background: var(--c-green);
+  pointer-events: none;       /* les zones transparentes laissent cliquer la page */
 }
+.tabbar::before {
+  content: "";
+  position: absolute;
+  inset: -10px -10px 0;
+  background: url("../assets/svg/tabbar-bg.svg") 0 0 / 100% 100% no-repeat;
+}
+.tabbar > * { pointer-events: auto; }
 .tabbar__home {
   position: absolute;
   left: 50%;
-  top: 15px;                  /* icône 43 × 33 à y = 18 (+ marge de flou 3px) */
+  top: 93.5px;                /* icône 43 × 33 à y = 96,5 dans la barre (+ marge de flou 3px) */
   width: 49px;
   height: 39px;
   margin-left: -24.5px;
@@ -623,7 +633,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .menu {
   position: absolute;
   left: 50%;
-  bottom: calc(100% + 14px);
+  bottom: 78px;               /* au-dessus de l'icône maison */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -646,7 +656,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   line-height: 32px;
   transition: background-color var(--t-fast) ease, color var(--t-fast) ease;
 }
-.band--menu > span { margin-top: -8px; }
+.band--menu { overflow: visible; }   /* le texte sort du bloc blanc, comme sur À propos */
+.band--menu > span { position: relative; z-index: 1; margin-top: -8px; }
 .band--menu:hover,
 .band--menu[aria-current="page"] { background: var(--c-black); color: var(--c-white); }
 
