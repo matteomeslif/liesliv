@@ -409,7 +409,31 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   transition: background-color var(--t-fast) ease, color var(--t-fast) ease;
 }
 .sort-btn:hover { color: var(--c-lilac); }
-.sort-btn[aria-pressed="true"] { background: var(--c-black); color: var(--c-white); }
+.sort-btn[aria-expanded="true"] { background: var(--c-black); color: var(--c-white); }
+
+/* Menu des tris : mêmes bandes que le menu du bas, le tri actif en noir */
+.sort-menu {
+  position: absolute;
+  top: 204px;
+  right: 24px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  animation: sort-in 0.25s var(--ease) both;
+}
+.sort-menu[hidden] { display: none; }
+.sort-menu li { display: flex; align-items: center; gap: 6px; }
+.sort-menu .band--menu { cursor: pointer; }
+.sort-menu .band--menu[aria-current] { background: var(--c-black); color: var(--c-white); }
+.sort-menu .band--menu:disabled { cursor: default; color: rgba(0, 0, 0, 0.4); }
+.sort-menu .band--menu:disabled:hover { background: var(--c-white); color: rgba(0, 0, 0, 0.4); }
+.sort-menu__soon { order: -1; font-size: 11px; color: var(--c-ink); }
+@keyframes sort-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: none; }
+}
 
 /* 9. Fiche ================================================================= */
 .fiche { padding-top: var(--head-top); }
@@ -679,7 +703,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     transform: scaleX(-1) translateY(-120px);
   }
   .deck { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding: 32px 32px 0; }
-  .sort-btn { right: 32px; }
+  .sort-btn, .sort-menu { right: 32px; }
   .about__text { width: 460px; }
   .fiche__head { padding: 0 40px; }
   .plus-btn { right: 40px; }
@@ -696,7 +720,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @media (min-width: 1100px) {
   :root { --screen-w: 1080px; }
   .deck { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; padding: 40px 0 0; }
-  .sort-btn { right: 0; }
+  .sort-btn, .sort-menu { right: 0; }
   .about__text { width: 520px; }
 
   .fiche { padding-top: 56px; }

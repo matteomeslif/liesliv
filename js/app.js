@@ -34,8 +34,18 @@
 
   /* « Mes cartes » : toutes les cartes, ordre de data.js (= Figma), ou triées par catégorie */
   const TAG_ORDER = ["Figure", "Lieu", "Œuvre"];
-  let sortByTag = false;
-  const deckCards = () => (sortByTag ? TAG_ORDER.flatMap((t) => cards.filter((c) => c.tag === t)) : cards);
+  /* Tris de « Mes cartes ». Le paquet d'une carte est sa ville (pour l'instant toutes : Nantes). */
+  const deckOf = (c) => c.deck || "Nantes";
+  /* clé alphabétique : sans guillemets ni ponctuation en tête (« “Untitled” » se range à U) */
+  const sortKey = (c) => flat(c.title).replace(/^[^\p{L}\p{N}]+/u, "");
+  const SORTS = [
+    { id: "paquet", label: "Par paquet", run: (list) => [...new Set(list.map(deckOf))].flatMap((d) => list.filter((c) => deckOf(c) === d)) },
+    { id: "categorie", label: "Par catégorie", run: (list) => TAG_ORDER.flatMap((t) => list.filter((c) => c.tag === t)) },
+    { id: "alpha", label: "De A à Z", run: (list) => [...list].sort((x, y) => sortKey(x).localeCompare(sortKey(y), "fr", { sensitivity: "base" })) },
+    { id: "date", label: "Date d'ajout", soon: true }, /* à brancher quand les cartes auront une date d'ajout */
+  ];
+  let sortId = "paquet";
+  const deckCards = () => SORTS.find((s) => s.id === sortId).run(cards);
 
   /* En-tête logo partagé (maison floutée + « Liesliv » + bande noire) */
   const brand = (label, isHeading = true) => `
@@ -102,9 +112,14 @@
     return `
       <div class="screen">
         ${brand("Mes cartes")}
-        <button class="sort-btn" type="button" id="sort-btn" aria-label="Trier par catégorie" aria-pressed="${sortByTag}">
+        <div class="sort">
+        <button class="sort-btn" type="button" id="sort-btn" aria-label="Trier les cartes" aria-haspopup="true" aria-expanded="false" aria-controls="sort-menu">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V4M2.5 7.5 6 4l3.5 3.5M14 4v12m-3.5-3.5L14 16l3.5-3.5"/></svg>
         </button>
+        <ul class="sort-menu" id="sort-menu" hidden>
+          ${SORTS.map(sortOption).join("")}
+        </ul>
+        </div>
         <ul class="deck">
           ${deckCards()
             .map(
@@ -120,10 +135,16 @@
       </div>`;
   }
 
-  /* Bascule du tri, avec glissement des cartes vers leur nouvelle place (technique FLIP) */
-  function toggleSort(btn) {
-    sortByTag = !sortByTag;
-    btn.setAttribute("aria-pressed", String(sortByTag));
+  const sortOption = (s) => `
+            <li>
+              <button class="band band--menu" type="button" data-sort="${s.id}"${s.id === sortId ? ' aria-current="true"' : ""}${s.soon ? " disabled" : ""}><span>${esc(s.label)}</span></button>${s.soon ? '<small class="sort-menu__soon">bientôt</small>' : ""}
+            </li>`;
+
+  /* Change de tri, avec glissement des cartes vers leur nouvelle place (technique FLIP) */
+  function applySort(id) {
+    if (id === sortId) return;
+    sortId = id;
+    view.querySelectorAll("[data-sort]").forEach((b) => b.toggleAttribute("aria-current", b.dataset.sort === id));
     const deck = view.querySelector(".deck");
     const items = [...deck.children];
     const before = new Map(items.map((li) => [li, li.getBoundingClientRect()]));
@@ -320,7 +341,28 @@
     if (plus) plus.addEventListener("click", () => openSheet(findCard(slug)));
 
     const sortBtn = view.querySelector("#sort-btn");
-    if (sortBtn) sortBtn.addEventListener("click", () => toggleSort(sortBtn));
+    if (sortBtn) {
+      const sortMenu = view.querySelector("#sort-menu");
+      const setOpen = (open) => {
+        sortMenu.hidden = !open;
+        sortBtn.setAttribute("aria-expanded", String(open));
+      };
+      sortBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setOpen(sortMenu.hidden);
+      });
+      sortMenu.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const opt = e.target.closest("[data-sort]");
+        if (!opt || opt.disabled) return;
+        applySort(opt.dataset.sort);
+        setOpen(false);
+      });
+      document.addEventListener("click", () => setOpen(false));
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") setOpen(false);
+      });
+    }
 
     const scanBtn = view.querySelector("#scan-btn");
     if (scanBtn) {
