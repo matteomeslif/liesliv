@@ -250,17 +250,46 @@
     return hit ? hit.slug : null;
   }
 
+  /* Erreur de caméra : pop-up affichée dans le cadre de scan (et annoncée aux lecteurs d'écran) */
+  function showScanError(frame, status, title, text, retry = true) {
+    hideScanError(frame);
+    const pop = document.createElement("span");
+    pop.className = "scan__alert";
+    pop.setAttribute("aria-hidden", "true");
+    pop.innerHTML = `
+      <span class="scan__alert-box">
+        <span class="band band--note is-inverse"><span>${esc(title)}</span></span>
+        <span class="scan__alert-text">${esc(text)}</span>
+        ${retry ? '<span class="band band--note"><span>Toucher pour réessayer</span></span>' : ""}
+      </span>`;
+    frame.appendChild(pop);
+    frame.classList.add("has-alert");
+    status.textContent = `${title}. ${text}`;
+    status.classList.add("visually-hidden");
+  }
+  function hideScanError(frame) {
+    const pop = frame.querySelector(".scan__alert");
+    if (pop) pop.remove();
+    frame.classList.remove("has-alert");
+  }
+
   async function startScan(frame, status) {
     if (stream) return;
+    hideScanError(frame);
+    status.classList.remove("visually-hidden");
+    status.textContent = "";
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      status.textContent = window.isSecureContext ? "Caméra indisponible sur cet appareil." : "La caméra nécessite HTTPS.";
+      if (window.isSecureContext) showScanError(frame, status, "Caméra indisponible", "Cet appareil ne permet pas d'utiliser la caméra.", false);
+      else showScanError(frame, status, "Connexion non sécurisée", "La caméra ne fonctionne qu'en HTTPS.", false);
       return;
     }
     let media;
     try {
       media = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
     } catch (e) {
-      status.textContent = e.name === "NotAllowedError" ? "Accès à la caméra refusé. Touche le cadre pour réessayer." : "Aucune caméra disponible.";
+      if (!frame.isConnected) return;
+      if (e.name === "NotAllowedError") showScanError(frame, status, "Accès à la caméra refusé", "Autorise la caméra dans ton navigateur pour scanner tes cartes.");
+      else showScanError(frame, status, "Aucune caméra", "Aucune caméra n'a été trouvée sur cet appareil.");
       return;
     }
     /* On a quitté la page pendant la demande d'autorisation : on coupe tout de suite */
@@ -276,7 +305,7 @@
     await video.play().catch(() => {});
 
     if (!("BarcodeDetector" in window)) {
-      status.textContent = "Lecture de QR code non prise en charge par ce navigateur.";
+      showScanError(frame, status, "Scan non pris en charge", "Ce navigateur ne sait pas lire les QR codes.", false);
       return;
     }
     status.textContent = "Recherche du QR code…";

@@ -307,6 +307,41 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   object-fit: cover;
 }
 .scan__frame.is-live { border-color: var(--c-lilac); }
+
+/* Pop-up d'erreur dans le cadre de scan : voile flouté + carte blanche */
+.scan__alert {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.45);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  animation: scan-alert-in 0.35s var(--ease) both;
+}
+.scan__alert-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 18px 14px 16px;
+  border-radius: 18px;
+  background: var(--c-white);
+  box-shadow: 0 12px 28px rgba(80, 80, 110, 0.22);
+}
+.scan__alert-text {
+  font-size: 14px;
+  line-height: 19px;
+  color: var(--c-ink);
+}
+.scan__frame.has-alert:hover .scan__alert-box { transform: none; }
+@keyframes scan-alert-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: none; }
+}
 .scan__hint {
   max-width: 189px;
   margin-top: 27px;           /* 595 − 568 */
